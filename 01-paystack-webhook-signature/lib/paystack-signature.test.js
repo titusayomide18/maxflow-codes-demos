@@ -17,7 +17,7 @@ const SECRET_KEY = 'sk_test_fake_key_for_unit_tests';
 const NOW = 1_760_270_400;
 
 const body = Buffer.from(
-  JSON.stringify({ event: 'charge.success', data: { reference: 'order_1042', amount: 500000, currency: 'NGN' } })
+  JSON.stringify({ event: 'charge.success', data: { reference: 'order-1042', amount: 500000, currency: 'NGN' } })
 );
 
 test('accepts a genuine event', () => {

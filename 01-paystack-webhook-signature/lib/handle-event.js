@@ -4,10 +4,24 @@
 
 const orders = new Map([
   // reference -> order
-  ['order_1042', { amountKobo: 500000, currency: 'NGN', status: 'pending' }], // ₦5,000
+  ['order-1042', { amountKobo: 500000, currency: 'NGN', status: 'pending' }], // ₦5,000
 ]);
 
 const processedReferences = new Set();
+
+// Demo shortcut for REAL test payments. Paystack references must be unique, so
+// scripts/start-test-payment.mjs uses a fresh one each run (order-1042-<time>).
+// We treat any of those as the same ₦5,000 order. A real app would look the
+// order up in its database instead.
+function findOrder(reference) {
+  if (orders.has(reference)) return orders.get(reference);
+  if (typeof reference === 'string' && reference.startsWith('order-1042-')) {
+    const order = { amountKobo: 500000, currency: 'NGN', status: 'pending' };
+    orders.set(reference, order);
+    return order;
+  }
+  return null;
+}
 
 export function handlePaystackEvent(event) {
   if (event.event !== 'charge.success') {
@@ -16,7 +30,7 @@ export function handlePaystackEvent(event) {
   }
 
   const { reference, amount, currency } = event.data ?? {};
-  const order = orders.get(reference);
+  const order = findOrder(reference);
 
   if (!order) {
     console.warn(`[orders] unknown reference ${reference}`);

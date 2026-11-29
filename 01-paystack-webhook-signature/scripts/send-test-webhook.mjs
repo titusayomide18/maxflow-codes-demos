@@ -20,7 +20,7 @@ const now = () => Math.floor(Date.now() / 1000);
 
 const payload = {
   event: 'charge.success',
-  data: { reference: 'order_1042', amount: 500000, currency: 'NGN', status: 'success' },
+  data: { reference: 'order-1042', amount: 500000, currency: 'NGN', status: 'success' },
 };
 const body = Buffer.from(JSON.stringify(payload));
 
