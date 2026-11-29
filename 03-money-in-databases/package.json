@@ -1,0 +1,9 @@
+{
+  "name": "demo-03-money-in-databases",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test js/*.test.mjs",
+    "drift": "node js/float-drift.mjs"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "demo-04-idempotency",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test src/*.test.mjs",
+    "race": "node src/race.mjs"
+  }
+}
