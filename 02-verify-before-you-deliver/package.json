@@ -1,0 +1,18 @@
+{
+  "name": "demo-02-verify-before-you-deliver",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "dev:mock": "node scripts/run-with-mock.mjs",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test lib/*.test.js",
+    "mock": "node scripts/mock-paystack.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}
