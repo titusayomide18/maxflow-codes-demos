@@ -23,7 +23,7 @@ npm install
 Copy-Item .env.example .env.local
 ```
 
-Open `.env.local` and set the values. For the local demo **any** fake values work, e.g. `whsec_local_demo` and `sk_test_local_demo`. For a real Paystack test, use your real **test** values from the dashboard.
+Open `.env.local` and set the values. For the local demo **any** fake values work, e.g. `whsec_local_demo` and `sk_test_local_demo`. For a real Paystack test, use your real **test** secret key. If your dashboard has no webhook signing secret yet (many don't), keep a made-up `whsec_` value and `ALLOW_LEGACY_SIGNATURE=true`: real events will then be verified through the `x-paystack-signature` fallback.
 
 ```powershell
 npm test
@@ -63,7 +63,7 @@ Paystack can't reach `localhost`, so you need a public tunnel:
 
 1. Install one (free): **ngrok** (ngrok.com, needs a free account) or **cloudflared** (Cloudflare Tunnel, `cloudflared tunnel --url http://localhost:3000`, no account needed for quick tunnels).
 2. Copy the `https://...` URL it prints.
-3. Paystack dashboard (**Test mode**) > **Settings** > **API Keys & Webhooks** > Test Webhook URL: `https://<your-tunnel>/api/webhooks/paystack`. [VERIFY the exact menu on the day.]
+3. Paystack dashboard (**Test mode**) > **Settings** > **API Keys & Webhooks** > **Test Webhook URL**: `https://<your-tunnel>/api/webhooks/paystack`, then **Save changes**. If that field already holds another project's URL, note it down and put it back afterwards.
 4. In a third terminal run `npm run payment:start`. It creates a ₦5,000 test transaction with a fresh reference (`order-1042-<time>`, because Paystack references must be unique) and prints a checkout link. It refuses to run with a live key.
 5. Open the link and pay with test card `4084 0840 8408 4081`, any future expiry, CVV `408`.
 6. Watch the `npm run dev` terminal: the event should be verified and the order marked as paid. Note which header your event carried (`Paystack-Signature` or the legacy `x-paystack-signature`).
