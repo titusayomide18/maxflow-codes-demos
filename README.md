@@ -10,6 +10,8 @@ Every demo runs in **test mode only**, comes with tests, and is small enough to 
 | 02 | [verify-before-you-deliver](02-verify-before-you-deliver/) | Why the callback URL proves nothing, and the four checks before you deliver an order. Includes an offline Paystack mock | Node 24, `npm install` |
 | 03 | [money-in-databases](03-money-in-databases/) | Why floats break money, integer kobo, Decimal, splitting amounts that add up | Node 24, Python 3 |
 | 04 | [idempotency](04-idempotency/) | Reproducing the "fulfilled twice" race, and fixing it with a unique insert and idempotency keys | Node 24 |
+| 06 | [reconciliation](06-reconciliation/) | Comparing your orders with Paystack's records, catching missed webhooks safely | Python 3.10+ |
+| 07 | [wallet-ledger](07-wallet-ledger/) | Double-entry ledger for store credit: no overspending under concurrency, idempotent posts, reversals | Python 3.10+ |
 
 Each folder has its own README with exact steps (PowerShell commands, but they work the same in any terminal).
 
