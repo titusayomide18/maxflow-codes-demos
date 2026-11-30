@@ -1,6 +1,6 @@
 # Demo 03: Never store money as a float
 
-Companion code for `scripts/03-money-in-databases.md`. No packages to install: plain Node (24+) and Python 3.
+Companion code for the Maxflow Codes video **"Never store money as a float"**. No packages to install: plain Node (24+) and Python 3.
 
 | File | Shows |
 |---|---|
@@ -41,4 +41,4 @@ Decimal('0.1') = 0.1
 2.365: half-up -> 2.37, half-even (banker's) -> 2.36
 ```
 
-Run them yourself on camera. Read the numbers off your own screen, don't quote these.
+Your output should match.

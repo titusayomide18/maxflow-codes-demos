@@ -1,6 +1,6 @@
 # Demo 04: Idempotency (the bug that charges your customer twice)
 
-Companion code for `scripts/04-idempotency.md`. Node 24+ only, **no packages**: it uses Node's built-in `node:sqlite`.
+Companion code for the Maxflow Codes video **"Idempotency: the bug that charges your customer twice"**. Node 24+ only, **no packages**: it uses Node's built-in `node:sqlite`.
 
 | File | Shows |
 |---|---|
@@ -35,8 +35,8 @@ SAFE  (unique insert claims it): 5 identical events at once
 
 Try `npm run race -- 20`.
 
-## Be honest about this on camera
+## A note on the race
 
-The race is made reliable by a **50 ms delay that stands in for the Paystack verify call** (`verifyWithPaystack` in `handlers.mjs`). In production the network gives you that gap for free, which is exactly why the bug shows up in real systems and rarely on your laptop. Say that in the video.
+The race is made reliable by a **50 ms delay that stands in for the Paystack verify call** (`verifyWithPaystack` in `handlers.mjs`). In production the network gives you that gap for free, which is exactly why the bug shows up in real systems and rarely on your laptop.
 
 Also: the demo is one Node process with one SQLite file. With several servers and Postgres, the same `INSERT ... ON CONFLICT DO NOTHING` on a UNIQUE/PRIMARY KEY column still does the job, because the database enforces it, not your code.

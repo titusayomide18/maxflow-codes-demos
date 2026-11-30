@@ -1,6 +1,6 @@
 # Demo 02: Verify before you deliver (Paystack)
 
-Companion code for `scripts/02-verify-before-you-deliver.md`. Next.js App Router, plain JavaScript, in-memory store. **Test mode only** (the code refuses `sk_live_` keys).
+Companion code for the Maxflow Codes video **"Paystack callback said 'success'. That proves nothing"**. Next.js App Router, plain JavaScript, in-memory store. **Test mode only** (the code refuses `sk_live_` keys).
 
 ## What's here
 
@@ -46,7 +46,7 @@ Open http://localhost:3000. The checkout goes to a yellow **OFFLINE MOCK** page 
 | http://localhost:3000/naive-callback?reference=ord-i-never-paid | "Thank you! Order confirmed 🎉" (the bug) |
 | http://localhost:3000/callback?reference=ord-i-never-paid | **Order not found** |
 
-## Then with real Paystack test mode (TODO(you), this is what goes in the video)
+## Then with real Paystack test mode
 
 ```powershell
 Copy-Item .env.example .env.local
@@ -64,7 +64,7 @@ Run the same flows with real test cards:
 
 For the ₦50 attack: right-click the insecure form > **Inspect**, find `<input type="hidden" name="amountKobo" value="500000">`, double-click the value, change it to `5000`, press Enter, then pay.
 
-**Record what actually happens.** The mock's results above are what the code is built to do; the video must show the real ones.
+The mock shows what the code is built to do. Real test mode is the real check, so run it there too.
 
 Optional: webhooks through a tunnel work the same way as demo 01 (set `PAYSTACK_WEBHOOK_SECRET`, point your test webhook URL at `/api/webhooks/paystack`).
 

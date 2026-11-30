@@ -1,6 +1,6 @@
 # Demo 01: Verify Paystack webhooks (Paystack-Signature + legacy fallback)
 
-Companion code for `scripts/01-paystack-webhook-signature.md`. Next.js App Router, plain JavaScript, no database. **Test mode only.**
+Companion code for the Maxflow Codes video **"Paystack has a new way to sign webhooks. Here's how to verify it"**. Next.js App Router, plain JavaScript, no database. **Test mode only.**
 
 ## What's here
 
@@ -57,7 +57,7 @@ Set `ALLOW_LEGACY_SIGNATURE=false` in `.env.local` and restart: the `legacy` cas
 
 (Checked on 24 Nov 2026 with Next.js 16.4.6 and Node 24: production build passes and the five cases give exactly the output above.)
 
-## Real Paystack test (TODO(you))
+## Try it with real Paystack test mode
 
 Paystack can't reach `localhost`, so you need a public tunnel:
 
@@ -66,11 +66,11 @@ Paystack can't reach `localhost`, so you need a public tunnel:
 3. Paystack dashboard (**Test mode**) > **Settings** > **API Keys & Webhooks** > Test Webhook URL: `https://<your-tunnel>/api/webhooks/paystack`. [VERIFY the exact menu on the day.]
 4. In a third terminal run `npm run payment:start`. It creates a ₦5,000 test transaction with a fresh reference (`order-1042-<time>`, because Paystack references must be unique) and prints a checkout link. It refuses to run with a live key.
 5. Open the link and pay with test card `4084 0840 8408 4081`, any future expiry, CVV `408`.
-6. Watch the `npm run dev` terminal. Record what **actually** happens, including which header your event carried.
+6. Watch the `npm run dev` terminal: the event should be verified and the order marked as paid. Note which header your event carried (`Paystack-Signature` or the legacy `x-paystack-signature`).
 
 ## Security notes
 
 - Never commit `.env.local`. It's in `.gitignore`.
-- Never show the signing secret or secret key on screen, even test ones. If you do, rotate them.
+- Never share or screenshot your signing secret or secret key, even test ones. If one leaks, rotate it in the dashboard.
 - While `ALLOW_LEGACY_SIGNATURE=true`, someone holding an old genuine event could strip the new header and replay it through the legacy check. That's why the fallback is for migration only. The duplicate check in `handle-event.js` is your second line of defence.
 - The in-memory store resets on restart and isn't shared between server instances. Real apps use a database with a unique constraint (video 04).
