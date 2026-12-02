@@ -85,6 +85,20 @@ export function verifyPaystackSignature(rawBody, header, secrets, now = Math.flo
 }
 
 /**
+ * Describe a Paystack-Signature header for logs WITHOUT printing signatures:
+ * e.g. "t=12s ago, 1 v1 entry, key ids: whk_3f9a1c2e".
+ * @param {string} header
+ * @param {number} [now]
+ */
+export function describePaystackSignatureHeader(header, now = Math.floor(Date.now() / 1000)) {
+  const parsed = parsePaystackSignatureHeader(header);
+  if (!parsed) return 'malformed (no t= or no v1= entries)';
+  const age = now - parsed.t;
+  const n = parsed.entries.length;
+  return `t=${age}s ago, ${n} v1 ${n === 1 ? 'entry' : 'entries'}, key ids: ${parsed.entries.map((e) => e.kid).join(', ')}`;
+}
+
+/**
  * Verify the legacy x-paystack-signature header.
  * @param {Buffer} rawBody
  * @param {string | null} header

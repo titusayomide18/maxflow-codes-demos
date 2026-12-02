@@ -6,6 +6,7 @@ import {
   verifyPaystackSignature,
   verifyLegacySignature,
   parsePaystackSignatureHeader,
+  describePaystackSignatureHeader,
   signPaystackSignature,
   signLegacySignature,
 } from './paystack-signature.js';
@@ -114,4 +115,12 @@ test('legacy: has no replay protection (why the new header exists)', () => {
   // The same signature is valid forever. This test documents the weakness.
   const sig = signLegacySignature(body, SECRET_KEY);
   assert.equal(verifyLegacySignature(body, sig, SECRET_KEY), true);
+});
+
+test('describe header shows shape, never the signature', () => {
+  const header = signPaystackSignature(body, SECRET, NOW - 12, 'whk_abc');
+  const text = describePaystackSignatureHeader(header, NOW);
+  assert.equal(text, 't=12s ago, 1 v1 entry, key ids: whk_abc');
+  assert.ok(!text.includes(header.split(':')[1]));
+  assert.equal(describePaystackSignatureHeader('garbage', NOW), 'malformed (no t= or no v1= entries)');
 });

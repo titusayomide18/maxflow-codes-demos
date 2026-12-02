@@ -1,5 +1,9 @@
 import { after } from 'next/server';
-import { verifyPaystackSignature, verifyLegacySignature } from '../../../../lib/paystack-signature.js';
+import {
+  verifyPaystackSignature,
+  verifyLegacySignature,
+  describePaystackSignatureHeader,
+} from '../../../../lib/paystack-signature.js';
 import { handlePaystackEvent } from '../../../../lib/handle-event.js';
 
 // Webhook handler: POST /api/webhooks/paystack
@@ -16,19 +20,34 @@ export async function POST(request) {
 
   let verifiedBy = null;
 
-  if (newHeader) {
-    // If the new header is present, it is the ONLY thing we trust.
-    const kid = signingSecret ? verifyPaystackSignature(rawBody, newHeader, [signingSecret]) : null;
+  // Preferred: the new header (timestamped, replay-protected).
+  if (newHeader && signingSecret) {
+    const kid = verifyPaystackSignature(rawBody, newHeader, [signingSecret]);
     if (kid) verifiedBy = `Paystack-Signature (${kid})`;
-  } else if (allowLegacy && legacyHeader) {
-    // Migration fallback. Turn ALLOW_LEGACY_SIGNATURE off once your events carry
-    // Paystack-Signature: while it's on, an attacker can replay an old genuine
-    // event with the new header stripped off.
+  }
+
+  // Migration fallback: the legacy header, keyed with your secret key.
+  // Useful when your events already carry Paystack-Signature but you don't have
+  // (or can't find) the signing secret yet. Turn ALLOW_LEGACY_SIGNATURE off as soon
+  // as you can verify the new header: while it's on, an old genuine event can be
+  // replayed through this check, so the duplicate check in handle-event.js matters.
+  if (!verifiedBy && allowLegacy && legacyHeader) {
     if (verifyLegacySignature(rawBody, legacyHeader, secretKey)) verifiedBy = 'x-paystack-signature (legacy)';
   }
 
+  if (newHeader) {
+    // Shape only (timestamp age, how many v1 entries, key ids). Never the secret.
+    console.log(`[webhook] Paystack-Signature received: ${describePaystackSignatureHeader(newHeader)}`);
+  }
+
   if (!verifiedBy) {
-    console.warn('[webhook] rejected: signature check failed');
+    // Say WHICH headers arrived (never their values) so a failing setup is easy to diagnose.
+    console.warn(
+      `[webhook] rejected: signature check failed ` +
+        `(Paystack-Signature: ${newHeader ? 'present' : 'absent'}, ` +
+        `x-paystack-signature: ${legacyHeader ? 'present' : 'absent'}, ` +
+        `legacy fallback: ${allowLegacy ? 'on' : 'off'})`,
+    );
     return new Response('Invalid signature', { status: 401 });
   }
 
